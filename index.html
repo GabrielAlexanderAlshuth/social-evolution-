@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#5b3df5">
   <meta name="description" content="Social Evolution – ein Comic-Quiz über soziale Kompetenzen.">
   <title>Social Evolution</title>
-  <meta name="claude:search" content="Social Evolution ist ein farbenfrohes Comic-Quiz über soziale Kompetenzen mit 50 Multiple-Choice-Fragen. Als Elternteil von Tommy wählst du, wie du in Alltagssituationen reagierst, und entwickelst deine Figur vom Teufelchen über Baby und Kind bis zur Pädagogik-Lehrerin. Lernspiel mit Levelaufstieg-Animationen, Erklärungen und Kategorieauswertung.">
+  <meta name="claude:search" content="Social Evolution ist ein farbenfrohes Comic-Quiz über soziale Kompetenzen mit 150 Multiple-Choice-Fragen, von denen jedes Spiel 50 zieht – von leicht bis schwer. Als Elternteil von Tommy wählst du, wie du in Alltagssituationen reagierst, und entwickelst deine Figur vom Teufelchen über Baby und Kind bis zur Pädagogik-Lehrerin. Lernspiel mit Levelaufstieg-Animationen, Serien-Bonus, Erklärungen, optionalem Vorlesen und persönlichem Rückblick.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -30,10 +30,17 @@
 
         <ul class="rules">
           <li><span class="chip chip-good">+1</span> für jede richtige Antwort</li>
-          <li><span class="chip chip-bad">−1</span> für jede falsche Antwort</li>
-          <li><span class="chip chip-info">50</span> Fragen in 5 Kategorien</li>
+          <li><span class="chip chip-bad">−1</span> falsch – sehr schlimme Reaktionen bis −5</li>
+          <li><span class="chip chip-fire">🔥5</span> 5 richtige in Folge = +1 Bonus</li>
+          <li><span class="chip chip-info">50</span> von 150 Fragen, von leicht bis schwer</li>
+          <li><span class="chip chip-two">✌️</span> Manchmal sind zwei Antworten richtig</li>
           <li><span class="chip chip-danger">−15</span> Punkte = Spiel verloren</li>
         </ul>
+
+        <div class="speech-option">
+          <button type="button" id="btn-speech" class="btn btn-toggle" aria-pressed="false">🔈 Fragen vorlesen: <strong>aus</strong></button>
+          <p class="speech-note" id="speech-note" hidden>Dein Browser kann leider nicht vorlesen.</p>
+        </div>
 
         <div class="start-actions">
           <button type="button" id="btn-continue" class="btn btn-secondary" hidden>Spiel fortsetzen</button>
@@ -56,6 +63,13 @@
             <div class="progress-fill" id="progress-fill"></div>
           </div>
         </div>
+        <div class="streak is-out" id="streak" title="Richtige Antworten in Folge" aria-label="Serie: 0 richtige in Folge">
+          <svg viewBox="0 0 40 48" aria-hidden="true">
+            <path class="flame-outer" d="M20 2C24 12 35 16 35 30C35 40 28 46 20 46C12 46 5 40 5 30C5 22 10 18 13 11C15 17 17 19 18 20C18 12 17 8 20 2Z"/>
+            <path class="flame-inner" d="M20 17C23 24 29 28 29 35C29 41 25 44 20 44C15 44 11 41 11 35C11 30 14 28 16 23C17 27 18 28 19 28C19 24 19 21 20 17Z"/>
+          </svg>
+          <span class="streak-num" id="streak-num">0</span>
+        </div>
         <div class="hud-score" aria-live="polite">
           <span class="hud-score-label">Punkte</span>
           <span class="hud-score-value" id="hud-score">0</span>
@@ -74,7 +88,7 @@
             <div class="meter-track" id="meter-track">
               <div class="meter-marker" id="meter-marker"></div>
             </div>
-            <div class="meter-labels"><span>−15</span><span>−10</span><span>−5</span><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div>
+            <div class="meter-labels" id="meter-labels"></div>
           </div>
           <p class="next-hint" id="next-hint"></p>
         </aside>
@@ -82,12 +96,17 @@
         <main class="question-panel panel">
           <div class="question-head">
             <span class="category-tag" id="category-tag">Empathie</span>
+            <span class="question-tools">
+              <span class="difficulty" id="difficulty" title="Schwierigkeit"></span>
+              <button type="button" id="btn-read" class="btn btn-read" hidden title="Nochmal vorlesen" aria-label="Nochmal vorlesen">🔈</button>
+            </span>
           </div>
           <h2 class="question-text" id="question-text">…</h2>
           <div class="answers" id="answers" role="group" aria-label="Antwortmöglichkeiten"></div>
 
           <div class="feedback" id="feedback" hidden aria-live="polite">
             <div class="feedback-title" id="feedback-title"></div>
+            <p class="feedback-extra" id="feedback-extra" hidden></p>
             <p class="feedback-text" id="feedback-text"></p>
             <button type="button" id="btn-next" class="btn btn-primary">Weiter</button>
           </div>
@@ -110,19 +129,24 @@
               <div><strong id="result-correct">0</strong><span>richtig</span></div>
               <div><strong id="result-wrong">0</strong><span>falsch</span></div>
               <div><strong id="result-answered">0</strong><span>beantwortet</span></div>
+              <div><strong id="result-streak">0</strong><span>🔥 beste Serie</span></div>
             </div>
           </div>
         </div>
 
         <h3 class="section-title">Auswertung nach Kategorien</h3>
         <div class="category-list" id="category-list"></div>
-        <p class="tip" id="result-tip"></p>
+        <h3 class="section-title">Dein Rückblick</h3>
+        <ul class="recap" id="recap"></ul>
 
         <!-- 5. NEUSTART -->
         <button type="button" id="btn-restart" class="btn btn-primary btn-big">Nochmal spielen</button>
       </div>
     </section>
   </div>
+
+  <!-- Serien-Bonus-Meldung -->
+  <div class="bonus-toast" id="bonus-toast" hidden aria-live="polite"></div>
 
   <!-- ===================== 3. ENTWICKLUNGSANIMATION ===================== -->
   <div id="evo-overlay" class="evo-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="evo-title">
@@ -141,11 +165,18 @@
     <div class="confetti" id="confetti" aria-hidden="true"></div>
   </div>
 
+  <!-- Fragen: 30 pro Kategorie, je Datei eine Kategorie -->
+  <script src="js/questions/empathie.js"></script>
+  <script src="js/questions/kommunikation.js"></script>
+  <script src="js/questions/team.js"></script>
+  <script src="js/questions/konflikt.js"></script>
+  <script src="js/questions/ruecksicht.js"></script>
   <script src="js/questions.js"></script>
   <script src="js/logic.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/characters.js"></script>
   <script src="js/sound.js"></script>
+  <script src="js/speech.js"></script>
   <script src="js/game.js"></script>
 </body>
 </html>
