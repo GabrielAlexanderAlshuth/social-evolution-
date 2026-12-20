@@ -81,3 +81,11 @@ Nach jeder Änderung `node tests/logic.test.js` ausführen.
 - Zum Antworten klicken oder tippen, oder die Tasten **1/2/3** bzw. **A/B/C** drücken.
 - **M** schaltet die Soundeffekte ein und aus. **V** liest noch einmal vor, wenn Vorlesen an ist.
 - **☰** führt zurück zum Menü. Der Spielstand bleibt gespeichert und kann über „Fortsetzen“ weitergespielt werden, auch nach dem Neuladen der Seite.
+
+## Zusatzprojekt: AVO – Die Gewürzfabrik (Website-Entwurf)
+
+Im Ordner `avo/` liegt ein moderner One-Page-Website-Entwurf für die Gewürzfabrik AVO
+(`avo/index.html` im Browser öffnen). Enthalten: Hero, Sortiment mit Filter, Gewürz-Entdecker,
+Lösungen, Herstellungsprozess, Qualität, Karriere und Kontaktformular (Demo, versendet nichts).
+Alle Texte, Zahlen, Stellen und Kontaktdaten sind Platzhalter und müssen vor einer Veröffentlichung
+durch echte Angaben ersetzt werden.

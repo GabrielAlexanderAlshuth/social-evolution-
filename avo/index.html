@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVO · Die Gewürzfabrik</title>
+<meta name="description" content="AVO – Gewürze, Mischungen und Marinaden für Handwerk, Gastronomie und Industrie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a href="#top" class="logo" aria-label="AVO Startseite">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="currentColor"/><path d="M20 8c5 6 7 11 0 24-7-13-5-18 0-24z" fill="#fff6e8"/><path d="M20 12v18" stroke="currentColor" stroke-width="1.5"/></svg>
+      </span>
+      <span class="logo-text">AVO<small>Die Gewürzfabrik</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <a href="#sortiment">Sortiment</a>
+      <a href="#entdecker">Gewürz-Entdecker</a>
+      <a href="#loesungen">Lösungen</a>
+      <a href="#qualitaet">Qualität</a>
+      <a href="#karriere">Karriere</a>
+      <a href="#kontakt" class="btn btn-small">Kontakt</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <p class="eyebrow">Gewürze · Mischungen · Marinaden</p>
+      <h1>Würze, die <em>Handwerk</em> schmeckbar macht.</h1>
+      <p class="lead">Von der ganzen Pfefferbeere bis zur fertigen Rezeptur: AVO entwickelt und produziert Geschmack für Fleischereien, Küchen und Lebensmittelhersteller.</p>
+      <div class="hero-actions">
+        <a href="#sortiment" class="btn">Sortiment entdecken</a>
+        <a href="#kontakt" class="btn btn-ghost">Beratung anfragen</a>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal" aria-hidden="true">
+      <div class="bowl bowl-1"><span class="pile pile-paprika"></span><b>Paprika</b></div>
+      <div class="bowl bowl-2"><span class="pile pile-kurkuma"></span><b>Kurkuma</b></div>
+      <div class="bowl bowl-3"><span class="pile pile-pfeffer"></span><b>Pfeffer</b></div>
+      <div class="bowl bowl-4"><span class="pile pile-kraeuter"></span><b>Kräuter</b></div>
+      <div class="ring"></div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Pfeffer</span><span>Paprika edelsüß</span><span>Kreuzkümmel</span><span>Kurkuma</span><span>Koriander</span><span>Muskat</span><span>Chili</span><span>Majoran</span><span>Knoblauch</span><span>Zimt</span><span>Ingwer</span><span>Senfsaat</span>
+      <span>Pfeffer</span><span>Paprika edelsüß</span><span>Kreuzkümmel</span><span>Kurkuma</span><span>Koriander</span><span>Muskat</span><span>Chili</span><span>Majoran</span><span>Knoblauch</span><span>Zimt</span><span>Ingwer</span><span>Senfsaat</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ZAHLEN ============ -->
+<section class="stats">
+  <div class="container stats-grid">
+    <div class="stat reveal"><strong data-count="1500" data-suffix="+">0</strong><span>Rezepturen im Portfolio</span></div>
+    <div class="stat reveal"><strong data-count="60" data-suffix="+">0</strong><span>Herkunftsländer der Rohwaren</span></div>
+    <div class="stat reveal"><strong data-count="100" data-suffix=" %">0</strong><span>Wareneingangskontrolle</span></div>
+    <div class="stat reveal"><strong data-count="24" data-suffix=" h">0</strong><span>Muster-Versand für Kunden</span></div>
+  </div>
+</section>
+
+<!-- ============ SORTIMENT ============ -->
+<section class="section" id="sortiment">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Sortiment</p>
+      <h2>Alles, was Geschmack braucht.</h2>
+      <p>Filtern Sie nach Produktgruppe – oder fragen Sie nach einer individuellen Rezeptur.</p>
+    </div>
+
+    <div class="filters reveal" role="tablist" aria-label="Produktgruppen">
+      <button class="chip active" data-filter="alle" role="tab" aria-selected="true">Alle</button>
+      <button class="chip" data-filter="gewuerze" role="tab" aria-selected="false">Reine Gewürze</button>
+      <button class="chip" data-filter="mischungen" role="tab" aria-selected="false">Mischungen</button>
+      <button class="chip" data-filter="marinaden" role="tab" aria-selected="false">Marinaden</button>
+      <button class="chip" data-filter="saucen" role="tab" aria-selected="false">Saucen &amp; Dips</button>
+    </div>
+
+    <div class="products" id="products"><!-- per JS befüllt --></div>
+  </div>
+</section>
+
+<!-- ============ GEWÜRZ-ENTDECKER ============ -->
+<section class="section section-dark" id="entdecker">
+  <div class="container explorer">
+    <div class="explorer-copy reveal">
+      <p class="eyebrow">Gewürz-Entdecker</p>
+      <h2>Woher kommt der Geschmack?</h2>
+      <p>Wählen Sie ein Gewürz und erfahren Sie, wo es wächst, wie es schmeckt und wozu es passt.</p>
+      <div class="spice-picker" id="spicePicker"></div>
+    </div>
+    <article class="spice-card reveal" id="spiceCard" aria-live="polite">
+      <div class="spice-swatch" id="spiceSwatch"></div>
+      <h3 id="spiceName">Pfeffer</h3>
+      <p class="spice-origin" id="spiceOrigin"></p>
+      <dl class="spice-meta">
+        <div><dt>Aroma</dt><dd id="spiceAroma"></dd></div>
+        <div><dt>Schärfe</dt><dd><span class="heat" id="spiceHeat"></span></dd></div>
+        <div><dt>Passt zu</dt><dd id="spicePairs"></dd></div>
+      </dl>
+      <p class="spice-tip" id="spiceTip"></p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ LÖSUNGEN ============ -->
+<section class="section" id="loesungen">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Lösungen</p>
+      <h2>Für jede Küche die passende Würze.</h2>
+    </div>
+    <div class="solutions">
+      <article class="solution reveal">
+        <div class="solution-icon">🥩</div>
+        <h3>Fleischerhandwerk</h3>
+        <p>Wurstgewürze, Pökelhilfen und Marinaden für die Theke – klassisch oder als neue Saisonidee.</p>
+        <ul><li>Brüh-, Koch- &amp; Rohwurst</li><li>Grill- &amp; Theken-Marinaden</li><li>Allergenarme Varianten</li></ul>
+      </article>
+      <article class="solution reveal">
+        <div class="solution-icon">👩‍🍳</div>
+        <h3>Gastronomie</h3>
+        <p>Gebrauchsfertige Mischungen und Saucenbasen, die in der Großküche konstant gelingen.</p>
+        <ul><li>Fonds &amp; Saucenbasen</li><li>Würzmischungen im Gastro-Gebinde</li><li>Vegetarisch &amp; vegan</li></ul>
+      </article>
+      <article class="solution reveal">
+        <div class="solution-icon">🏭</div>
+        <h3>Lebensmittelindustrie</h3>
+        <p>Rezepturen nach Ihrem Lastenheft – vom ersten Labormuster bis zur Serienproduktion.</p>
+        <ul><li>Individuelle Entwicklung</li><li>Clean-Label-Konzepte</li><li>Skalierbare Mengen</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROZESS ============ -->
+<section class="section section-cream">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Vom Feld in die Küche</p>
+      <h2>So entsteht Ihre Würze.</h2>
+    </div>
+    <ol class="process">
+      <li class="reveal"><span>01</span><h3>Einkauf</h3><p>Rohwaren aus den besten Anbaugebieten, eingekauft bei langjährigen Partnern.</p></li>
+      <li class="reveal"><span>02</span><h3>Prüfung</h3><p>Jede Charge wird im eigenen Labor auf Reinheit, Aroma und Sicherheit geprüft.</p></li>
+      <li class="reveal"><span>03</span><h3>Veredelung</h3><p>Schonendes Reinigen, Entkeimen und Vermahlen – für volles Aroma.</p></li>
+      <li class="reveal"><span>04</span><h3>Rezeptur</h3><p>Unsere Food-Entwickler mischen, testen und verfeinern bis es passt.</p></li>
+      <li class="reveal"><span>05</span><h3>Lieferung</h3><p>Abgefüllt in das Gebinde Ihrer Wahl und pünktlich zu Ihnen geliefert.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ QUALITÄT ============ -->
+<section class="section" id="qualitaet">
+  <div class="container quality">
+    <div class="quality-copy reveal">
+      <p class="eyebrow">Qualität &amp; Verantwortung</p>
+      <h2>Reinheit, die man schmeckt. Verantwortung, die man sieht.</h2>
+      <p>Gute Würze beginnt lange vor der Produktion. Darum setzen wir auf transparente Lieferketten, ressourcenschonende Prozesse und lückenlose Kontrollen.</p>
+      <div class="badges">
+        <span class="badge">IFS Food</span>
+        <span class="badge">Bio-zertifiziert</span>
+        <span class="badge">Rückverfolgbar</span>
+        <span class="badge">Allergenmanagement</span>
+      </div>
+    </div>
+    <div class="quality-bars reveal">
+      <div class="bar"><div class="bar-label"><span>Ökostrom in der Produktion</span><b>100 %</b></div><div class="bar-track"><i style="--w:100%"></i></div></div>
+      <div class="bar"><div class="bar-label"><span>Recyclingfähige Verpackungen</span><b>85 %</b></div><div class="bar-track"><i style="--w:85%"></i></div></div>
+      <div class="bar"><div class="bar-label"><span>Direktbezug von Erzeugern</span><b>70 %</b></div><div class="bar-track"><i style="--w:70%"></i></div></div>
+      <div class="bar"><div class="bar-label"><span>Rezepturen ohne Geschmacksverstärker</span><b>60 %</b></div><div class="bar-track"><i style="--w:60%"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KARRIERE ============ -->
+<section class="section section-accent" id="karriere">
+  <div class="container career">
+    <div class="reveal">
+      <p class="eyebrow">Karriere</p>
+      <h2>Werden Sie Teil unseres Teams.</h2>
+      <p>Ob Ausbildung, Produktion, Labor oder Vertrieb: Bei uns arbeiten Menschen, die Geschmack lieben.</p>
+    </div>
+    <ul class="jobs reveal">
+      <li><div><b>Ausbildung Fachkraft für Lebensmitteltechnik (m/w/d)</b><span>Ausbildung · Start August</span></div><a href="#kontakt">Bewerben →</a></li>
+      <li><div><b>Lebensmitteltechnologe Produktentwicklung (m/w/d)</b><span>Vollzeit · Entwicklung</span></div><a href="#kontakt">Bewerben →</a></li>
+      <li><div><b>Maschinen- und Anlagenführer (m/w/d)</b><span>Vollzeit · Schichtbetrieb</span></div><a href="#kontakt">Bewerben →</a></li>
+      <li><div><b>Außendienst Fleischerhandwerk (m/w/d)</b><span>Vollzeit · Region Nord</span></div><a href="#kontakt">Bewerben →</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ KONTAKT ============ -->
+<section class="section" id="kontakt">
+  <div class="container contact">
+    <div class="reveal">
+      <p class="eyebrow">Kontakt</p>
+      <h2>Lassen Sie uns über Geschmack sprechen.</h2>
+      <p>Sie suchen eine neue Rezeptur, ein Muster oder einen Ansprechpartner? Schreiben Sie uns – wir melden uns innerhalb eines Werktags.</p>
+      <ul class="contact-list">
+        <li><span>📍</span>Adresse folgt</li>
+        <li><span>☎</span>Telefonnummer folgt</li>
+        <li><span>✉</span>E-Mail-Adresse folgt</li>
+      </ul>
+    </div>
+    <form class="contact-form reveal" id="contactForm" novalidate>
+      <div class="field-row">
+        <label>Name<input type="text" name="name" required autocomplete="name"></label>
+        <label>Firma<input type="text" name="firma" autocomplete="organization"></label>
+      </div>
+      <label>E-Mail<input type="email" name="email" required autocomplete="email"></label>
+      <label>Interesse
+        <select name="interesse">
+          <option>Fleischerhandwerk</option>
+          <option>Gastronomie</option>
+          <option>Lebensmittelindustrie</option>
+          <option>Karriere</option>
+          <option>Sonstiges</option>
+        </select>
+      </label>
+      <label>Nachricht<textarea name="nachricht" rows="4" required></textarea></label>
+      <button class="btn" type="submit">Nachricht senden</button>
+      <p class="form-status" id="formStatus" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="#top" class="logo logo-light">
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="currentColor"/><path d="M20 8c5 6 7 11 0 24-7-13-5-18 0-24z" fill="#1d1712"/></svg></span>
+        <span class="logo-text">AVO<small>Die Gewürzfabrik</small></span>
+      </a>
+      <p class="footer-claim">Geschmack mit Leidenschaft.</p>
+    </div>
+    <div><h4>Sortiment</h4><a href="#sortiment">Gewürze</a><a href="#sortiment">Mischungen</a><a href="#sortiment">Marinaden</a><a href="#sortiment">Saucen</a></div>
+    <div><h4>Unternehmen</h4><a href="#qualitaet">Qualität</a><a href="#karriere">Karriere</a><a href="#kontakt">Kontakt</a></div>
+    <div><h4>Rechtliches</h4><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">AGB</a></div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span id="year"></span> AVO</span>
+    <span>Konzept-Entwurf · Texte und Zahlen sind Platzhalter</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
